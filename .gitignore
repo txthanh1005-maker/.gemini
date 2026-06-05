@@ -1,0 +1,19 @@
+# Security & Credentials
+google_accounts.json
+oauth_creds.json
+installation_id
+state.json
+
+# System, Cache & Binaries
+.antigravitycli/
+.dist/
+antigravity/
+antigravity-cli/
+
+# Working environment & History
+history/
+tmp/
+workspace/
+projects.json
+trustedFolders.json
+settings.json

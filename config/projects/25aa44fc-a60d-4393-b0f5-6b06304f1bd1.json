@@ -1,0 +1,14 @@
+{
+  "id":  "25aa44fc-a60d-4393-b0f5-6b06304f1bd1",
+  "name":  "C:\\Users\\Admin\\Desktop\\IELTS\\learn_vocab",
+  "projectResources":  {
+    "resources":  [
+      {
+        "gitFolder":  {
+          "folderUri":  "file://C:/Users/Admin/Desktop/IELTS/learn_vocab",
+          "allowWrite":  true
+        }
+      }
+    ]
+  }
+}

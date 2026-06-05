@@ -1,0 +1,14 @@
+{
+  "id":  "01ed4181-1b4e-4400-97ee-3ea19b8c0e65",
+  "name":  "D:\\AI agent gemini\\badminton",
+  "projectResources":  {
+    "resources":  [
+      {
+        "gitFolder":  {
+          "folderUri":  "file://D:/AI agent gemini/badminton",
+          "allowWrite":  true
+        }
+      }
+    ]
+  }
+}

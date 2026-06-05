@@ -1,0 +1,14 @@
+{
+  "id": "0c0a0c4b-1ae7-45be-b658-20a69776dffa",
+  "name": "C:\\Users\\Admin\\Desktop\\temp",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file://C:/Users/Admin/Desktop/temp",
+          "allowWrite": true
+        }
+      }
+    ]
+  }
+}

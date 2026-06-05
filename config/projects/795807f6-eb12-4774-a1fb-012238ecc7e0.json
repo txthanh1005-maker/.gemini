@@ -1,0 +1,14 @@
+{
+  "id": "795807f6-eb12-4774-a1fb-012238ecc7e0",
+  "name": "D:\\Games\\PvZ Ecology(Multiplayer)v0.6",
+  "projectResources": {
+    "resources": [
+      {
+        "gitFolder": {
+          "folderUri": "file://D:/Games/PvZ Ecology(Multiplayer)v0.6",
+          "allowWrite": true
+        }
+      }
+    ]
+  }
+}

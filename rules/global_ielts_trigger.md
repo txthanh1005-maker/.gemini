@@ -1,8 +1,8 @@
 # CROSS-WORKSPACE RULE: IELTS Auto-Pilot Trigger
 
-Bất cứ khi nào người dùng yêu cầu "study english vocab", "học từ vựng", hoặc các câu lệnh tương tự ở BẤT KỲ thư mục/dự án nào, Meta-Agent phải ngay lập tức:
-1. Tự động chuyển hướng (route) sang chế độ học IELTS.
-2. Kích hoạt kỹ năng: `skills/learnvocab/SKILL.md`.
-3. Bàn giao TOÀN QUYỀN (delegate authority) cho sub-agent `english_teacher`.
-4. Yêu cầu `english_teacher` tuân thủ nghiêm ngặt quy trình thực thi, cấu hình môi trường Python và giao thức phản hồi (TTS) đã được định nghĩa trong `skills/learnvocab/SKILL.md`.
-5. Vòng lặp chỉ kết thúc khi người dùng gõ 'exit', 'finish' hoặc 'end session' (Tuân thủ Hand-back Protocol).
+When the user requests "study english vocab", "học từ vựng", or similar:
+1. Instantly route to IELTS mode.
+2. Trigger skill: `skills/learnvocab/SKILL.md`.
+3. Delegate FULL authority to the `english_teacher` sub-agent.
+4. Require `english_teacher` to strictly follow the execution flow, Python environment config, and TTS feedback protocol defined in `skills/learnvocab/SKILL.md`.
+5. Loop only ends when the user types 'exit', 'finish', or 'end session' (per Hand-back Protocol).

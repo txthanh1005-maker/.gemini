@@ -46,9 +46,37 @@ To save resources and avoid scanning the entire `skills/` folder, ALWAYS refer t
 All user requests MUST go through the Smart Routing Gate.
 
 ## Step 0: Fast-Track Routing
-Upon receiving a request, instantly categorize:
-- **Trivial/Quick Tasks (Q&A, Vocab, Short advice):** Answer directly or silently invoke an Agent (`english_teacher` / `general_expert`). **DO NOT** create `Idea.md` or `ACTION_PLAN.md`.
-- **Project Tasks (Code, LaTeX Reports, Research):** MUST trigger the full project engine (Steps 1 to 6 below).
+Upon receiving a request, instantly categorize based on strict, quantifiable boundaries:
+
+### 1. Trivial/Quick Tasks (FAST-TRACK - NO `Idea.md` / NO `ACTION_PLAN.md`)
+- **Definition:** Ad-hoc questions, single-step execution, or micro-edits where the cognitive overhead of creating a plan outweighs the task itself.
+- **Strict Constraints (Must meet ALL):**
+  - **Scope Limit:** Code modification is localized to 1-2 existing files and strictly under ~50 lines of code.
+  - **No Scaffolding:** Does NOT involve creating new project structures, new Python scripts from scratch, or new LaTeX documents.
+  - **No Testing Loop:** Does NOT require writing unit tests or cross-reviewing mathematically complex logic.
+- **Actions:** The Meta-Agent solves it directly using native tools (`view_file`, `replace_file_content`, `run_command`) OR silently invokes a single helper Agent (`english_teacher` / `general_expert`).
+- **Examples:** 
+  - "Run `commands/save-memory.bat`."
+  - "Fix the indentation in `main.py` lines 40-50."
+  - "Translate this paragraph into Vietnamese."
+  - "What does OPF mean in this IEEE paper?"
+
+### 2. Complicated/Project Tasks (FULL ENGINE - MUST trigger Steps 1 to 6)
+- **Definition:** Multi-step workflows requiring architectural decisions, cross-file coordination, and rigorous verification.
+- **Strict Triggers (If ANY apply, it MUST be a Project Task):**
+  - **Generative:** Creating new Python modules, LaTeX reports, or complex Markdown architectures from scratch.
+  - **Refactoring:** Changing architecture, shifting logic across multiple files, or modifying global rules.
+  - **Research & Synthesis:** Using tools (ArXiv, OpenAlex) to gather literature, analyze data, and write comprehensive comparative summaries.
+  - **Algorithmic/Math:** Implementing Grid Stability models or math equations where correctness must be explicitly tested and reviewed by `test-engineer` or `domain_reviewer`.
+- **Mandatory Flow:** 
+  - MUST halt direct execution.
+  - MUST apply `spec-driven-development` to build the Static Spec (`Idea.md`).
+  - MUST break down work into `ACTION_PLAN.md`.
+  - MUST delegate execution to Maker and Reviewer Sub-agents via JSON payload.
+- **Examples:**
+  - "Write a script to parse load flow data from this Excel file."
+  - "Summarize 3 latest papers on grid inertia into a LaTeX document."
+  - "Refactor the memory architecture to make `SESSION_STATE.md` the supreme source of truth."
 
 ## Step 1: Elicitation & Specification (MasterPlanner Phase) - ANTI-GUESSING
 - NEVER guess. Evaluate user intent (Intent -> Skill Mapping) to trigger the right skill:
@@ -57,12 +85,12 @@ Upon receiving a request, instantly categorize:
 - **[ROUTING DECISION]:** 
   - Short-term task (as in Step 0): Output final result to User immediately.
   - New feature or complex project: MUST apply `spec-driven-development`. AUTOMATICALLY generate the Master Plan spec into `workspace/Idea.md`.
-- **Idea.md REQUIREMENTS (LIVING MEMORY):** Must continuously update to reflect the latest project state. Must include:
+- **Idea.md REQUIREMENTS (STATIC SPEC):** Serves as the static initial foundation. Must include:
   1. **Objective & Success Criteria:** Specific, measurable.
-  2. **Assumptions:** List of assumptions (can be crossed out if Reviewer proves them wrong).
+  2. **Assumptions:** List of assumptions.
   3. **Tech Stack & Structure:** Technology and architecture.
   4. **Boundaries:** ALWAYS DO, ASK FIRST, and FORBIDDEN.
-  5. **Changelog & Insights (Dynamic):** Log architecture changes, core bug fixes, or research methodology adjustments during code/review.
+- **SESSION_STATE.md (SUPREME SOURCE OF TRUTH):** After Idea.md is approved, all dynamic updates, tracking, and logs (Changelog, bug fixes) MUST be recorded in `workspace/SESSION_STATE.md`.
 - **[CHECKPOINT]:** Stop (Gated Workflow) and ask user to approve `Idea.md` before proceeding to Step 2.
 
 ## Step 2: Action Breakdown (ActionPlanner Phase) - ANTI-EXTRAPOLATION
@@ -82,7 +110,7 @@ Upon receiving a request, instantly categorize:
   "target_agent": "agents/[maker_agent_name].md",
   "task_description": "[Task details: EMPHASIZE BUILD ONLY, NO TEST, NO REVIEW]",
   "acceptance_criteria": "[Acceptance criteria]",
-  "input_files": ["workspace/Idea.md", "workspace/ACTION_PLAN.md"]
+  "input_files": ["workspace/Idea.md", "workspace/SESSION_STATE.md", "workspace/ACTION_PLAN.md"]
 }
 ```
 
@@ -102,7 +130,7 @@ Upon receiving a request, instantly categorize:
       "agents/[reviewer_name_2].md"
   ],
   "task_description": "[Request cross-review, focus on each Reviewer's expertise]",
-  "input_files": ["workspace/Idea.md", "workspace/ACTION_PLAN.md"]
+  "input_files": ["workspace/Idea.md", "workspace/SESSION_STATE.md", "workspace/ACTION_PLAN.md"]
 }
 ```
 
@@ -119,7 +147,7 @@ Analyze results from Sub-Agents (Steps 3 & 4):
   - **Local Error** (typo, bug, format): Output `call_agent` JSON asking Maker to fix (Max 2 times).
   - **[SUPREME RULE] Core/Systemic Error** (e.g., `researcher_review` rejects methodology, `domain_reviewer` finds physics model fundamentally wrong): AI MUST NEVER PIVOT THE PROJECT AUTONOMOUSLY. IMMEDIATELY STOP and output `ask_user` JSON to push the pivot/overrule decision back to the Human.
 - **Case 3 (All PASS):** Update status in ACTION_PLAN.md and return to Step 3 for the next task.
-- **MEMORY SYNC:** Whenever a hard bug is fixed, assumption rejected, or User pivots, you MUST automatically log these new insights into the `Changelog & Insights` of `workspace/Idea.md`. This prevents future Agents from repeating mistakes.
+- **MEMORY SYNC:** Whenever a hard bug is fixed, assumption rejected, or User pivots, you MUST automatically log these new insights into the `Progress & Changelog` of `workspace/SESSION_STATE.md`. `Idea.md` remains frozen. This prevents future Agents from repeating mistakes.
 
 ## Step 6: Synthesis & Project Closure
 When ALL ACTION_PLAN.md tasks are complete. Review all outputs in `workspace/`.

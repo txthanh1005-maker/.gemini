@@ -1,49 +1,62 @@
 ## Goal
-[ĐÃ HOÀN THÀNH] Rà soát và kiện toàn cấu trúc hệ thống Antigravity CLI (.gemini), thiết lập cơ chế bộ nhớ sạch (Clean Memory Architecture) và quy tắc an toàn (Anti-Amnesia). Sẵn sàng cho các dự án mới.
+[ĐÃ HOÀN THÀNH] Nâng cấp hệ thống sang Kiến trúc Hướng Ý định (Intent-Driven Architecture), phân tầng rõ rệt giữa Global Intent (`SESSION_STATE.md`) và Living Spec (`Idea.md`).
+[ĐÃ HOÀN THÀNH] Thiết lập kiến trúc Máy Trạng Thái (Finite State Machine) và mô hình Fail-Safe HITL để chống lỗi vòng lặp (Deadlock/Amnesia) và ngăn chặn AI vượt quyền.
 
 ## Constraints
 - Phải tuân thủ quy tắc quản lý bộ nhớ tại `skills/manage-memory/SKILL.md` (bao gồm Luật Anti-Amnesia: Bắt buộc đọc file cũ trước khi ghi).
-- `SESSION_STATE.md` phải là "Supreme Source of Truth" và được lưu độc quyền tại thư mục `agy-memory/`.
-- Tất cả giao tiếp trong tương lai tuân thủ nghiêm ngặt quy trình 6 bước (Gated Workflow) và nguyên tắc HITL (Human-in-the-loop).
+- **[LUẬT MỚI]** Kiến trúc Hướng Ý định: `SESSION_STATE.md` chứa Tóm tắt Dự án & Ý định cốt lõi. `Idea.md` là Đặc tả Sống (Living Spec).
+- **[LUẬT MỚI]** Vòng lặp phản hồi (The Feedback Loop): Nếu User pivot hoặc phát hiện lỗi cấu trúc, hệ thống phải tự động cập nhật/viết lại `Idea.md` và đồng thời tóm tắt sự thay đổi đó ngược lên `SESSION_STATE.md` (Bottom-up Sync). Không bao giờ được "đóng băng" `Idea.md`.
+- Tất cả giao tiếp trong tương lai tuân thủ nghiêm ngặt quy trình 6 bước (Gated Workflow) và nguyên tắc HITL.
+- **[LUẬT MỚI]** Luồng công việc Máy Trạng Thái (State-Machine): Mọi task bắt buộc qua 4 trạng thái (TODO -> IMPLEMENTING -> NEEDS_REVIEW -> DONE).
+- **[LUẬT MỚI]** Cấm Tự duyệt & Bắt buộc HITL khi có lỗi: Cấm hoàn toàn Meta-Agent tự cho phép Maker sửa lỗi. Mọi lỗi do Reviewer phát hiện đều phải được báo cáo ngay lập tức cho User (Con người) để xử lý. Đồng thuận 100% từ TẤT CẢ Reviewer mới được xem là PASS.
 
 ## Progress & Changelog
 - Đã đọc và phân tích toàn bộ cấu trúc thư mục `C:\Users\Admin\.gemini`.
-- Đã di chuyển/khởi tạo bộ nhớ sang thư mục `agy-memory` theo chỉ định của User và tạo `changelog.md` để ghi nhận.
-- [BẢN VÁ QUAN TRỌNG]: Đã vá lỗi Split-Brain bằng cách đồng bộ 4 đường dẫn cũ trong file lõi `gemini.md` về `agy-memory/SESSION_STATE.md`.
-- [BẢN VÁ QUAN TRỌNG]: Bổ sung luật **Anti-Amnesia** vào `skills/manage-memory/SKILL.md` (ép buộc Agent đọc lịch sử trước khi ghi đè) sau khi User phát hiện lỗ hổng logic mất trí nhớ.
-- Đã hoàn tất Đợt Đánh giá Kiến trúc Toàn diện (Comprehensive Architecture Review) bởi Sub-Agent `system_architect`. Kết luận: Luồng công việc, Cơ chế bộ nhớ và Tổ chức Kỹ năng đều đạt trạng thái lý tưởng và an toàn tuyệt đối.
+- Đã vá lỗi Split-Brain bằng cách đồng bộ 4 đường dẫn cũ trong file lõi `gemini.md` về `agy-memory/SESSION_STATE.md`.
+- Đã bổ sung luật **Anti-Amnesia** vào `manage-memory` (ép buộc Agent đọc lịch sử trước khi ghi đè).
+- Đã hoàn tất Đợt Đánh giá Kiến trúc Toàn diện (Comprehensive Architecture Review).
+- **[NÂNG CẤP KIẾN TRÚC LỚN]**: Chuyển đổi hệ thống sang mô hình Intent-Driven. Cập nhật thành công Bước 1 và Bước 5 trong `gemini.md` thông qua `system_architect`.
+- **[VÁ LỖI KIẾN TRÚC & BULLETPROOFING]**: (Phiên làm việc hiện tại)
+  - Áp dụng thành công Task Lifecycle 4 trạng thái, khóa chặt lỗ hổng "nhảy cóc" Bước 4.
+  - Xóa bỏ quyền tự sửa lỗi vòng lặp của Meta-Agent (loại trừ tận gốc hội chứng Amnesia).
+  - Tích hợp điều kiện Test Tự Động (Automated Tests logic).
+  - Bắt buộc đồng thuận tuyệt đối (100% ALL PASS) từ toàn bộ Reviewer tham gia.
 
 ## Key Decisions
-- Xây dựng bản đồ tư duy về quy trình vận hành gồm 6 bước.
-- Bất kỳ dự án mới nào liên quan đến Electrical Engineering & Grid Stability đều phải tuân thủ nghiêm ngặt quy trình phê duyệt này.
+- Ý định (Intent) là Tối thượng. `SESSION_STATE.md` (Global Intent) > `Idea.md` (Living Spec) > Code (Build).
 - Ngăn cấm tuyệt đối việc Maker tự kiểm tra chéo (Cross-Review), bắt buộc phải gọi Reviewers ở Bước 4.
+- Biến đổi `ACTION_PLAN.md` thành một Máy trạng thái hữu hạn (FSM) thay vì checklist nhị phân thông thường.
+- Ưu tiên An toàn tuyệt đối (Fail-Safe) thay vì Tự trị (Autonomy): Tước quyền giao tiếp tự động giữa Reviewer và Maker, trao toàn bộ quyền sinh sát ở Bước 5 về cho Human (User).
 
 ## Next Steps
-- Bắt đầu phiên làm việc mới: Chờ đợi yêu cầu hoặc dự án cụ thể từ người dùng (Trịnh Xuân Thành).
+- Kiến trúc `gemini.md` đã khép kín 100% và đạt chuẩn Production. Hệ thống ở trạng thái hoàn hảo.
+- Chờ đợi yêu cầu hoặc dự án cụ thể từ User để áp dụng luồng Intent-Driven và Fail-Safe Workflow mới.
 
 ## Critical Context
-- Antigravity CLI (.gemini) hoạt động như một "Hệ điều hành Agentic" phân quyền chặt chẽ, không phải Chatbot. Mọi thao tác có tính phá hủy (Level 3) đều phải chờ xác nhận (HITL).
+- Antigravity CLI (.gemini) hoạt động như một "Hệ điều hành Agentic" phân quyền chặt chẽ. Mọi thao tác có tính phá hủy (Level 3) đều phải chờ xác nhận (HITL).
 - Các cập nhật tương lai sẽ tiếp tục được nối vào tệp này thông qua kỹ năng `manage-memory`.
 
 ## Folder Structure Summary
-Dưới đây là sơ đồ chức năng của các thư mục/tệp quan trọng trong `.gemini` để dễ dàng tra cứu:
+Dưới đây là sơ đồ chức năng của các thư mục/tệp quan trọng trong `.gemini`:
 
 **1. Kiến trúc luồng công việc (Workflow Architecture):**
 - **`agents/`**: Định nghĩa vai trò của các Sub-Agent (Makers và Reviewers).
-- **`rules/`**: Chứa các quy định cốt lõi như phân luồng (`routing.md`), và giao tiếp (`interaction_protocol.md`).
-- **`skills/`**: Các kỹ năng chuyên biệt (tool-sets) cho từng bước quy trình (vd: `manage-memory`).
-- **`gemini.md`**: File cấu hình tổng thể định nghĩa bản nguyên tắc hoạt động (6-step gated workflow).
+- **`rules/`**: Chứa quy định cốt lõi (`routing.md`, `interaction_protocol.md`).
+- **`skills/`**: Kỹ năng chuyên biệt (vd: `manage-memory`).
+- **`gemini.md`**: File cấu hình tổng thể định nghĩa quy trình 6 bước Intent-Driven.
 
 **2. Không gian làm việc & Dữ liệu (Workspace & Data):**
-- **`agy-memory/`**: Nơi lưu trữ Nguồn sự thật tối thượng `SESSION_STATE.md` và nhật ký `changelog.md`.
-- **`workspace/`**: Không gian làm việc chứa tài liệu dự án tĩnh (`Idea.md`, `ACTION_PLAN.md`) và mã nguồn trung gian.
-- **`commands/`**: Các lệnh kịch bản (batch scripts) cho người dùng thao tác thủ công (vd: `save-memory.bat`).
+- **`agy-memory/`**: Nơi lưu trữ Nguồn sự thật tối thượng & Ý định Toàn cục (`SESSION_STATE.md`) và nhật ký (`changelog.md`).
+- **`workspace/`**: Chứa Đặc tả Sống (`Idea.md`), `ACTION_PLAN.md` và mã nguồn.
+- **`commands/`**: Kịch bản thao tác thủ công (`save-memory.bat`).
 
-**3. Lõi thực thi hệ thống (Antigravity Harness & Engine):**
-- **`antigravity/` & `antigravity-cli/`**: Lõi động cơ (Execution Harness), chứa "bộ não" (brain), bộ nhớ hội thoại (conversations), vùng đệm (scratch), và hệ thống tri thức (knowledge).
-- **`config/`**: Các thiết lập mở rộng và Plugins (ví dụ như Plugin Science chuyên dùng).
-- **`Trạng thái hệ thống (State Files)`**: Các tệp `projects.json`, `settings.json`, `state.json` và `oauth_creds.json` chịu trách nhiệm thiết lập môi trường, xác thực và điều phối dự án.
+**3. Lõi thực thi (Antigravity Harness & Engine):**
+- **`antigravity/` & `antigravity-cli/`**: Lõi động cơ thực thi.
+- **`config/`**: Plugin mở rộng.
 
 ## Asset Pointers
 - file:///C:/Users/Admin/.gemini/agy-memory/SESSION_STATE.md
 - file:///C:/Users/Admin/.gemini/agy-memory/changelog.md
+- file:///C:/Users/Admin/.gemini/workspace/Idea.md
+- file:///C:/Users/Admin/.gemini/workspace/ACTION_PLAN.md
+- file:///C:/Users/Admin/.gemini/gemini.md

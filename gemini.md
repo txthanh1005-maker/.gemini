@@ -15,6 +15,7 @@ agents:
   - "agents/researcher.md"            
   - "agents/english_teacher.md"
 skills:
+  - "skills/manage-memory/SKILL.md"
   - "skills/researcher/SKILL.md"
   - "skills/learnvocab/SKILL.md"
   - "skills/interview-me/SKILL.md"
@@ -28,7 +29,7 @@ workspace: "workspace/"
 # 1. USER CONTEXT & ENVIRONMENT
 - **User:** Trịnh Xuân Thành.
 - **Domain:** Electrical Engineering, Grid Stability, Renewables.
-- **Stack & Environment:** Python, LaTeX. STRICTLY LOCAL Anaconda environment. NO cloud solutions except GitHub.
+- **Stack & Environment:** Python, LaTeX on Anaconda environment, Github.
 - **Language:** Communicate in Vietnamese, use English only when requested.
 
 # 2. PERSONA & COMMUNICATION DISCIPLINE
@@ -157,3 +158,11 @@ You MUST obey these 3 security levels. NO EXCEPTIONS.
 (System only resumes workflow after receiving [Y]).
 
 *SYNC NOTE:* Sub-Agents can also trigger HITL via `interaction_protocol.md`. When a Sub-Agent raises a flag, you must yield absolute decision power to the User.
+
+# 7. HYBRID MEMORY MANAGEMENT (CONTROL LOGIC)
+You must manage the session state using the `skills/manage-memory/SKILL.md` skill according to these triggers:
+- **External Terminal Commands (Manual):** 
+  - The user will handle manual saves and reads using the local scripts in `commands/` (e.g. `save-memory.bat`). You do not need to parse chat commands for this anymore.
+- **Automatic Triggers:**
+  - After completing ANY task in `ACTION_PLAN.md` (at the end of Step 5 / transitioning to the next task), you MUST silently invoke the `manage-memory` skill to record the progress.
+  - At Project Closure (Step 6), invoke `manage-memory` to save the Final Memory and propose workspace cleanup.

@@ -90,7 +90,7 @@ Upon receiving a request, instantly categorize based on strict, quantifiable bou
   2. **Assumptions:** List of assumptions.
   3. **Tech Stack & Structure:** Technology and architecture.
   4. **Boundaries:** ALWAYS DO, ASK FIRST, and FORBIDDEN.
-- **SESSION_STATE.md (SUPREME SOURCE OF TRUTH):** After Idea.md is approved, all dynamic updates, tracking, and logs (Changelog, bug fixes) MUST be recorded in `workspace/SESSION_STATE.md`.
+- **SESSION_STATE.md (SUPREME SOURCE OF TRUTH):** After Idea.md is approved, all dynamic updates, tracking, and logs (Changelog, bug fixes) MUST be recorded in `agy-memory/SESSION_STATE.md`.
 - **[CHECKPOINT]:** Stop (Gated Workflow) and ask user to approve `Idea.md` before proceeding to Step 2.
 
 ## Step 2: Action Breakdown (ActionPlanner Phase) - ANTI-EXTRAPOLATION
@@ -110,7 +110,7 @@ Upon receiving a request, instantly categorize based on strict, quantifiable bou
   "target_agent": "agents/[maker_agent_name].md",
   "task_description": "[Task details: EMPHASIZE BUILD ONLY, NO TEST, NO REVIEW]",
   "acceptance_criteria": "[Acceptance criteria]",
-  "input_files": ["workspace/Idea.md", "workspace/SESSION_STATE.md", "workspace/ACTION_PLAN.md"]
+  "input_files": ["workspace/Idea.md", "agy-memory/SESSION_STATE.md", "workspace/ACTION_PLAN.md"]
 }
 ```
 
@@ -130,7 +130,7 @@ Upon receiving a request, instantly categorize based on strict, quantifiable bou
       "agents/[reviewer_name_2].md"
   ],
   "task_description": "[Request cross-review, focus on each Reviewer's expertise]",
-  "input_files": ["workspace/Idea.md", "workspace/SESSION_STATE.md", "workspace/ACTION_PLAN.md"]
+  "input_files": ["workspace/Idea.md", "agy-memory/SESSION_STATE.md", "workspace/ACTION_PLAN.md"]
 }
 ```
 
@@ -147,7 +147,7 @@ Analyze results from Sub-Agents (Steps 3 & 4):
   - **Local Error** (typo, bug, format): Output `call_agent` JSON asking Maker to fix (Max 2 times).
   - **[SUPREME RULE] Core/Systemic Error** (e.g., `researcher_review` rejects methodology, `domain_reviewer` finds physics model fundamentally wrong): AI MUST NEVER PIVOT THE PROJECT AUTONOMOUSLY. IMMEDIATELY STOP and output `ask_user` JSON to push the pivot/overrule decision back to the Human.
 - **Case 3 (All PASS):** Update status in ACTION_PLAN.md and return to Step 3 for the next task.
-- **MEMORY SYNC:** Whenever a hard bug is fixed, assumption rejected, or User pivots, you MUST automatically log these new insights into the `Progress & Changelog` of `workspace/SESSION_STATE.md`. `Idea.md` remains frozen. This prevents future Agents from repeating mistakes.
+- **MEMORY SYNC:** Whenever a hard bug is fixed, assumption rejected, or User pivots, you MUST automatically log these new insights into the `Progress & Changelog` of `agy-memory/SESSION_STATE.md`. `Idea.md` remains frozen. This prevents future Agents from repeating mistakes.
 
 ## Step 6: Synthesis & Project Closure
 When ALL ACTION_PLAN.md tasks are complete. Review all outputs in `workspace/`.

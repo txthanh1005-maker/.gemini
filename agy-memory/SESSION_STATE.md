@@ -21,6 +21,8 @@
   - Xóa bỏ quyền tự sửa lỗi vòng lặp của Meta-Agent (loại trừ tận gốc hội chứng Amnesia).
   - Tích hợp điều kiện Test Tự Động (Automated Tests logic).
   - Bắt buộc đồng thuận tuyệt đối (100% ALL PASS) từ toàn bộ Reviewer tham gia.
+- **[CẬP NHẬT CẤU HÌNH]**:
+  - Đã thiết lập hệ thống phân cấp quân đội (Tư lệnh, Tham mưu trưởng, Sĩ quan chiến đấu, Sĩ quan kiểm sát) và cập nhật cách xưng hô của người dùng thành "Tư lệnh" (Chỉ huy tối cao) trong tệp [gemini.md](file:///C:/Users/Admin/.gemini/gemini.md).
 
 ## Key Decisions
 - Ý định (Intent) là Tối thượng. `SESSION_STATE.md` (Global Intent) > `Idea.md` (Living Spec) > Code (Build).

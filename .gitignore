@@ -17,3 +17,4 @@ workspace/
 projects.json
 trustedFolders.json
 settings.json
+config/ 

@@ -8,6 +8,14 @@
       }
     ]
   },
+  "permissionGrants":  {
+    "permissionGrants":  {
+      "allow":  [
+        "read_file(C:\\Users\\Admin\\.gemini\\agy-memory\\SESSION_STATE.md)",
+        "read_file(C:\\Users\\Admin\\.gemini\\skills\\learnvocab)"
+      ]
+    }
+  },
   "settings":  {
     "fileAccessPolicy":  "AGENT_SETTING_POLICY_ASK",
     "internetPolicy":  "AGENT_SETTING_POLICY_ASK",

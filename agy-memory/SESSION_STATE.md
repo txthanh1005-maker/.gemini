@@ -28,9 +28,12 @@
   - Nhận chỉ thị từ Tư lệnh: Không sử dụng API Gemini 1.5 bên ngoài trực tiếp trong `mem0ai`.
   - Thiết kế lại quy trình: Sử dụng chính Sub-agent hoặc Meta-Agent của Antigravity CLI làm động cơ trích xuất facts thông qua mô hình đã được CLI cấu hình sẵn.
   - Tích hợp `mem0ai` cục bộ chạy offline sử dụng cơ chế `infer=False` để bypass tầng suy luận tự động của Mem0 và nạp facts trực tiếp.
-  - **[BỔ SUNG THAM CHIẾU & PHÂN LOẠI KÝ ỨC]**: (Phiên làm việc hiện tại)
+  - **[BỔ SUNG THAM CHIẾU & PHÂN LOẠI KÝ ỨC]**:
     - Định nghĩa cấu trúc JSON đầu ra cho Sub-agent gồm các trường: `fact`, `category`, `source_ref` (để lưu vết nguồn gốc trong chat history), `action` (để định hình thao tác thêm/sửa/xóa) và `timestamp`.
     - Thiết lập chi tiết bộ lọc prompt cho Sub-agent để định nghĩa chính xác những thông tin dài hạn cần giữ lại và bỏ qua.
+  - **[THẨM ĐỊNH TASK 1 & ĐỀ XUẤT PHÂN LOẠI KÉP]**: (Phiên làm việc hiện tại)
+    - Sĩ quan Kiểm sát trả về kết quả thẩm định Task 1 với verdict REQUEST CHANGES (phát hiện bài báo Zhou et al. ảo, hằng số D định nghĩa chưa chuẩn vật lý, lệch phân loại category).
+    - Tham mưu trưởng đề xuất giải pháp Phân loại kép (Category hệ thống + Subcategory chuyên ngành) để tối ưu hóa lưu trữ và đáp ứng yêu cầu của Tư lệnh.
 
 ## Key Decisions
 - Ý định (Intent) là Tối thượng. `SESSION_STATE.md` (Global Intent) > `Idea.md` (Living Spec) > Code (Build).
@@ -41,8 +44,7 @@
 - **Định hình cấu trúc Ký ức có cấu trúc tham chiếu (References) & Thao tác rõ ràng** (ADD, UPDATE, DELETE) để hệ thống quản trị dữ liệu đồng bộ và tránh trùng lặp khi chạy `infer=False`.
 
 ## Next Steps
-- Chờ đợi Tư lệnh phê duyệt Đặc tả Sống ([Idea.md](file:///C:/Users/Admin/.gemini/workspace/Idea.md)).
-- Sau khi được phê duyệt, tiến hành Bước 2: Lập kế hoạch tác chiến chi tiết ([ACTION_PLAN.md](file:///C:/Users/Admin/.gemini/workspace/ACTION_PLAN.md)).
+- Chờ đợi Tư lệnh ra chỉ thị duyệt phương án Phân loại kép (Category + Subcategory) và cho phép Sĩ quan Trinh sát sửa đổi hoàn thiện Task 1.
 
 ## Critical Context
 - Antigravity CLI (.gemini) hoạt động như một "Hệ điều hành Agentic" phân quyền chặt chẽ. Mọi thao tác có tính phá hủy (Level 3) đều phải chờ xác nhận (HITL).

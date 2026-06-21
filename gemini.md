@@ -22,6 +22,7 @@ skills:
   - "skills/idea-refine/SKILL.md"
   - "skills/spec-driven-development/SKILL.md"
   - "skills/planning-and-task-breakdown/SKILL.md"
+  - "skills/power-system-lit-review/SKILL.md"
 knowledge_base: "Knowledge/"
 workspace: "workspace/"
 ---

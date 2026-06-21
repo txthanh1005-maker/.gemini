@@ -9,7 +9,9 @@ state.json
 .dist/
 antigravity/
 antigravity-cli/
-
+config/
+antigravity-ide/
+config/projects/ 
 # Working environment & History
 history/
 tmp/

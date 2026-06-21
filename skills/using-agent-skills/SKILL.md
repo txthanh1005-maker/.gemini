@@ -29,6 +29,7 @@ Task Arrives
     │
     ├── BƯỚC 3: IMPLEMENTATION (Nhóm Makers thực thi)
     │   ├── Cần đọc hiểu phương trình/lý thuyết? → researcher
+    │   ├── Thực hiện Literature Review chuyên sâu? → power-system-lit-review
     │   ├── Bắt đầu gõ Code/LaTeX từng dòng ───→ incremental-implementation
     │   ├── Code có logic lưới điện mạo hiểm? ─→ doubt-driven-development
     │   └── Thêm Docstring/Ghi chú chuẩn học thuật → documentation-and-adrs
@@ -57,6 +58,7 @@ Task Arrives
 | **Step 1** | `spec-driven-development` | Xây dựng file `Idea.md` (Static Spec) định nghĩa ranh giới tĩnh. |
 | **Step 2** | `planning-and-task-breakdown`| Chặt nhỏ dự án thành các Module kiểm chứng được (Vertical Slicing). |
 | **Step 3** | `researcher` | Quét tài liệu PDF/Tham khảo lý thuyết hệ thống điện. |
+| **Step 3** | `power-system-lit-review` | Vận hành chuỗi tự động Literature Review Hệ thống Điện (Map/Reduce LaTeX & BibTeX). |
 | **Step 3** | `incremental-implementation`| Thợ xây viết code Python hoặc văn bản LaTeX từng khối một. |
 | **Step 3** | `doubt-driven-development` | Cảnh giác với các thông số Vật lý (Tràn viền, điện áp sụp đổ). |
 | **Step 3** | `documentation-and-adrs` | Chú thích rõ ràng biến $V, \theta, P, Q$ đang đại diện cho công thức nào. |

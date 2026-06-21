@@ -1,0 +1,30 @@
+[
+  {
+    "fact": "Sử dụng thư viện 'pytest' thay thế cho 'unittest' đối với tất cả các dự án phát triển bằng Python.",
+    "category": "Rule",
+    "source_ref": "user: Đầu tiên, tôi muốn thay đổi quy tắc viết kiểm thử: Từ bây giờ, chúng ta sẽ chuyển sang sử dụng thư viện 'pytest' thay vì 'unittest' như trước đây đối với tất cả các dự án Python. (2026-06-11T03:01:00+07:00)",
+    "action": "UPDATE",
+    "timestamp": "2026-06-11T03:01:00+07:00"
+  },
+  {
+    "fact": "Yêu cầu tự động báo cáo tiến độ mỗi 15 phút.",
+    "category": "Rule",
+    "source_ref": "user: Tiếp theo, hãy xóa quy tắc giao tiếp cũ về việc 'luôn phải báo cáo tiến độ mỗi 15 phút'. Việc đó quá phiền phức, tôi không cần nữa. (2026-06-11T03:03:00+07:00)",
+    "action": "DELETE",
+    "timestamp": "2026-06-11T03:03:00+07:00"
+  },
+  {
+    "fact": "Hằng số tự điều chỉnh của phụ tải (load damping factor) D mặc định được thiết lập là 1.5 trong các bài toán phân tích ổn định lưới điện.",
+    "category": "Constant",
+    "source_ref": "user: Tôi vừa đọc một bài báo về ổn định động tần số, họ định nghĩa hằng số tự điều chỉnh của phụ tải (load damping factor) D mặc định là 1.5. Hãy lưu hằng số này lại cho các bài toán phân tích ổn định lưới điện. (2026-06-11T03:05:00+07:00)",
+    "action": "ADD",
+    "timestamp": "2026-06-11T03:05:00+07:00"
+  },
+  {
+    "fact": "Từ vựng IELTS: 'precipitate' (động từ) - Thúc đẩy, đẩy nhanh tiến trình xảy ra của một sự việc (thường là xấu). Ví dụ: 'The crisis precipitated a political transition.'",
+    "category": "IELTS_Vocabulary",
+    "source_ref": "user: Hôm nay tôi học được từ vựng IELTS rất hay: 'precipitate' (động từ), có nghĩa là thúc đẩy, đẩy nhanh tiến độ của một việc gì đó (thường là xấu). Ví dụ: 'The crisis precipitated a political transition.' Hãy lưu lại để học. (2026-06-11T03:10:00+07:00)",
+    "action": "ADD",
+    "timestamp": "2026-06-11T03:10:00+07:00"
+  }
+]

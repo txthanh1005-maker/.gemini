@@ -37,25 +37,36 @@ Các Agent được chia làm 3 nhóm chính: Thực thi (Makers), Kiểm sát (
 
 ---
 
-## 3. Hệ thống Kỹ năng (Skills)
-Skills là các công cụ mở rộng năng lực của Agents. Các Skill nổi bật bao gồm:
+## 3. Hệ thống Kỹ năng (Skills) được tích hợp trong Vòng đời 6 Bước
+Dựa theo thiết kế tại `using-agent-skills`, kỹ năng được phân chia nghiêm ngặt theo các giai đoạn của dự án để đảm bảo tính chuyên môn hóa, đặc biệt cho lĩnh vực Hệ thống điện (Grid Stability) và nghiên cứu học thuật:
 
-**Quy trình/Quản lý dự án:**
-- `using-agent-skills`: "Bản đồ" chỉ dẫn luồng công việc 6 bước của hệ thống.
-- `spec-driven-development`: Xây dựng Đặc tả sống (`Idea.md`).
-- `planning-and-task-breakdown`: Chia nhỏ công việc thành `ACTION_PLAN.md`.
-- `incremental-implementation`: Triển khai code từng bước nhỏ.
-- `test-driven-development`: Code định hướng kiểm thử.
-- `doubt-driven-development`: Đánh giá chéo, kiểm tra khắt khe trước khi chốt phương án.
+**BƯỚC 0: Tác vụ chớp nhoáng (Fast-Track)**
+- `learnvocab`: Kích hoạt tự động khi User muốn luyện IELTS/Từ vựng.
 
-**Lĩnh vực Chuyên môn:**
-- `power-system-lit-review`: Quy trình 6-phase review các bài báo lĩnh vực Grid Stability/VSG.
-- `learnvocab`: Chế độ Auto-Pilot hỗ trợ học từ vựng IELTS.
+**BƯỚC 1: Lập kế hoạch (Masterplanner Phase)**
+- `interview-me`: Phỏng vấn User để làm rõ yêu cầu, chống lại hành vi tự đoán (Anti-Guessing).
+- `idea-refine`: Phân tích và tinh chỉnh các ý tưởng, đánh giá ưu/nhược điểm các mô hình toán học trước khi code.
+- `spec-driven-development`: Xây dựng file `Idea.md` (Static Spec) để cố định ranh giới dự án.
 
-**Hỗ trợ Tương tác & Bộ nhớ:**
-- `manage-memory`: Quản lý bộ nhớ ngắn/dài hạn, chống Amnesia (Mất trí nhớ).
-- `interview-me`: Phỏng vấn User để làm rõ yêu cầu (tránh giả định sai).
-- `idea-refine`: Làm sắc nét các ý tưởng còn thô sơ.
+**BƯỚC 2: Phân rã Tác vụ (Action Planner)**
+- `planning-and-task-breakdown`: Chặt nhỏ dự án thành các mô-đun kiểm chứng được (Vertical Slicing), khởi tạo `ACTION_PLAN.md`.
+
+**BƯỚC 3: Thực thi (Implementation - Dành cho Makers)**
+- `researcher`: Quét tài liệu PDF, thu thập lý thuyết hệ thống điện.
+- `power-system-lit-review`: Tự động hóa quy trình 6-phase Literature Review chuyên ngành Hệ thống Điện (Hỗ trợ định dạng LaTeX & BibTeX).
+- `incremental-implementation`: Thợ xây viết code Python hoặc văn bản LaTeX từng khối một cách an toàn.
+- `doubt-driven-development`: Cảnh giác và đánh giá chéo liên tục các thông số vật lý (ví dụ: nguy cơ sụp đổ điện áp).
+- `documentation-and-adrs`: Ghi chú chuẩn học thuật (chú thích rõ các biến vật lý $V, \theta, P, Q$).
+
+**BƯỚC 4: Kiểm duyệt (Verify & Review - Dành cho Reviewers)**
+- `test-driven-development`: Bắt buộc viết và chạy Pytest trước khi kết luận code đúng.
+- `performance-optimization`: Tối ưu tốc độ mô phỏng lưới điện (Sử dụng Vectorize/Numpy thay vì For loop).
+- `code-simplification`: Giảm độ phức tạp logic của code tính toán.
+
+**BƯỚC 5 & 6: Sửa lỗi (Feedback Loop) và Nghiệm thu (Closure)**
+- `debugging-and-error-recovery`: Sử dụng khi code văng lỗi (crash, Singular Matrix). Truy vết gốc rễ phương trình toán học thay vì mò mẫm thử sai.
+- `manage-memory`: Lưu trữ, đồng bộ bộ nhớ Nguồn sự thật vào `agy-memory/SESSION_STATE.md`.
+- `git-workflow-and-versioning`: Quản lý an toàn mã nguồn nội bộ sau khi hoàn thiện dự án.
 
 ---
 
@@ -76,12 +87,19 @@ Hệ thống lưu trữ bộ nhớ tại `agy-memory/` với triết lý Bottom-
 
 ---
 
-## 6. Quy trình Tích hợp và Vận hành (The 6-Step Engine)
-Mọi mệnh lệnh phức tạp từ Tư lệnh đều tự động bị chặn lại và ép phải đi qua 6 Bước:
+## 6. Quy trình Tích hợp và Nguyên tắc Vận hành (The 6-Step Engine)
 
-1. **Elicitation & Specification (Gom ý & Đặc tả):** Không đoán mò. Dùng `interview-me` nếu mơ hồ. Tạo ra `workspace/Idea.md` (Living Spec) rồi xin duyệt (HITL).
-2. **Action Breakdown (Lên kế hoạch):** Băm nhỏ công việc vào `ACTION_PLAN.md`. Thiết lập vòng đời 4 trạng thái cho mỗi task: `TODO` -> `IMPLEMENTING` -> `NEEDS_REVIEW` -> `DONE`.
-3. **Execution Delegation (Thực thi):** Gọi các "Makers" (Sĩ quan Công binh) tạo sản phẩm. **Tuyệt đối cấm báo DONE ở bước này**. Output chuyển sang `NEEDS_REVIEW`.
-4. **Testing & Evaluation (Kiểm sát):** Gọi "Reviewers" thẩm định sản phẩm độc lập (chạy Test tự động hoặc đánh giá chéo).
-5. **Proactive Feedback Loop (Phản hồi & HITL):** Nếu Reviewer báo Lỗi -> Báo cáo ngay cho Tư lệnh, không cho phép AI tự sửa vòng lặp (ngăn AI mắc kẹt). Nếu 100% Reviewers báo PASS -> Cập nhật thành `DONE`.
-6. **Synthesis (Tổng kết):** Báo cáo kết thúc, dọn dẹp không gian, cập nhật `SESSION_STATE.md`.
+### 6.1. Quy trình 6 Bước Bắt buộc (Gated Workflow)
+Mọi mệnh lệnh phức tạp từ Tư lệnh đều tự động bị chặn lại và ép phải đi qua 6 Bước:
+1. **BƯỚC 1 - Elicitation & Specification:** Phỏng vấn làm rõ yêu cầu, tạo ra `workspace/Idea.md` (Static Spec) rồi xin duyệt (HITL).
+2. **BƯỚC 2 - Action Breakdown:** Băm nhỏ công việc vào `ACTION_PLAN.md`. Quản lý chặt vòng đời 4 trạng thái (`TODO` -> `IMPLEMENTING` -> `NEEDS_REVIEW` -> `DONE`).
+3. **BƯỚC 3 - Execution Delegation:** Giao việc cho "Makers" (Sĩ quan Công binh/Trinh sát) thực thi từng phần. **Tuyệt đối cấm báo DONE ở bước này**. Output chuyển ngay sang `NEEDS_REVIEW`.
+4. **BƯỚC 4 - Testing & Evaluation:** Gọi "Reviewers" (Sĩ quan Kiểm sát) thẩm định sản phẩm độc lập.
+5. **BƯỚC 5 - Proactive Feedback Loop:** Nếu Reviewer phát hiện lỗi hệ thống, kích hoạt cơ chế gỡ lỗi truy vết từ bản chất toán học. Nếu 100% Reviewers báo PASS -> Cập nhật task thành `DONE`.
+6. **BƯỚC 6 - Synthesis:** Báo cáo kết thúc, dọn dẹp không gian và cập nhật `SESSION_STATE.md`.
+
+### 6.2. 3 Quy tắc Hành xử Tối thượng (Core Operating Behaviors)
+Theo thiết kế của kỹ năng `using-agent-skills`, toàn bộ hệ thống phải tuyệt đối tuân thủ 3 nguyên tắc thép:
+1. **Hỏi trước khi Đoán (Ask Before Guessing):** Không bao giờ tự suy diễn các thông số hệ thống điện (Base MVA, độ sụt áp, v.v.) nếu Tư lệnh chưa cung cấp.
+2. **Quyền lực tuyệt đối của Reviewers:** Bất kỳ Reviewer nào giơ cờ ĐỎ (Critical) ở Bước 4 liên quan đến sai bản chất Vật lý/Toán học, hệ thống phải **DỪNG LẠI và xin chỉ thị từ Tư lệnh (HITL)** ngay lập tức. Meta-Agent không được phép tự cho Maker sửa lỗi vòng lặp.
+3. **Cập nhật Bộ nhớ Động (Memory Sync):** Tệp `Idea.md` sẽ bị "đóng băng" sau Bước 1. Mọi giới hạn hệ thống hay góc nhìn mới tìm ra trong quá trình sửa lỗi (Bước 5) bắt buộc phải dùng kỹ năng `manage-memory` để ghi chú ngược lên phần **Progress & Changelog** của `agy-memory/SESSION_STATE.md`.

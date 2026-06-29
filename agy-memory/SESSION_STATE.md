@@ -31,17 +31,24 @@
   - **[BỔ SUNG THAM CHIẾU & PHÂN LOẠI KÝ ỨC]**:
     - Định nghĩa cấu trúc JSON đầu ra cho Sub-agent gồm các trường: `fact`, `category`, `source_ref` (để lưu vết nguồn gốc trong chat history), `action` (để định hình thao tác thêm/sửa/xóa) và `timestamp`.
     - Thiết lập chi tiết bộ lọc prompt cho Sub-agent để định nghĩa chính xác những thông tin dài hạn cần giữ lại và bỏ qua.
-  - **[THẨM ĐỊNH TASK 1 & ĐỀ XUẤT PHÂN LOẠI KÉP]**: (Phiên làm việc hiện tại)
+  - **[THẨM ĐỊNH TASK 1 & ĐỀ XUẤT PHÂN LOẠI KÉP]**:
     - Sĩ quan Kiểm sát trả về kết quả thẩm định Task 1 với verdict REQUEST CHANGES (phát hiện bài báo Zhou et al. ảo, hằng số D định nghĩa chưa chuẩn vật lý, lệch phân loại category).
     - Tham mưu trưởng đề xuất giải pháp Phân loại kép (Category hệ thống + Subcategory chuyên ngành) để tối ưu hóa lưu trữ và đáp ứng yêu cầu của Tư lệnh.
+  - **[CẢI TỔ KIẾN TRÚC V2 (INTENT-DRIVEN V2)]**: (Phiên làm việc hiện tại)
+    - Hoàn tất vá 5 lỗ hổng tối ưu hóa Token và chống Deadlock theo chỉ thị của Tư lệnh. Đã cập nhật trực tiếp vào `gemini.md`.
+    - Lập "Tiêu chuẩn Phân mảnh Nhiệm vụ" (Task Fission) với cơ chế kích hoạt Tự động/Thủ công.
+    - Áp dụng Kiểm duyệt Động (Dynamic Review Routing) thay cho gọi song song.
+    - Ban hành "Luật Một Thẻ" (Max Retries = 1) và Luật Ngăn chặn Bế tắc (Deadlock Prevention - ép cung cấp Stack Trace & Snippet trực tiếp).
+    - Chuyển lịch lưu Memory sang "Lưu tại Cột mốc lớn" (Milestone-based Memory Sync).
 
 ## Key Decisions
 - Ý định (Intent) là Tối thượng. `SESSION_STATE.md` (Global Intent) > `Idea.md` (Living Spec) > Code (Build).
 - Ngăn cấm tuyệt đối việc Maker tự kiểm tra chéo (Cross-Review), bắt buộc phải gọi Reviewers ở Bước 4.
-- Biến đổi `ACTION_PLAN.md` thành một Máy trạng thái hữu hạn (FSM) thay vì checklist nhị phân thông thường.
-- Ưu tiên An toàn tuyệt đối (Fail-Safe) thay vì Tự trị (Autonomy): Tước quyền giao tiếp tự động giữa Reviewer và Maker, trao toàn bộ quyền sinh sát ở Bước 5 về cho Human (User).
-- **Sử dụng Sub-agent nội bộ làm bộ trích xuất facts dài hạn** và ghi trực tiếp vào `mem0ai` cục bộ với `infer=False`, tránh phụ thuộc và rò rỉ API key trong cấu hình Mem0.
-- **Định hình cấu trúc Ký ức có cấu trúc tham chiếu (References) & Thao tác rõ ràng** (ADD, UPDATE, DELETE) để hệ thống quản trị dữ liệu đồng bộ và tránh trùng lặp khi chạy `infer=False`.
+- **Giữ nguyên Máy trạng thái hữu hạn (FSM 4 trạng thái)** trong `ACTION_PLAN.md` để làm "mỏ neo" phục hồi ngữ cảnh nếu hệ thống rớt mạng.
+- Ưu tiên An toàn tuyệt đối: Giữ nguyên cổng duyệt `Idea.md` và bắt buộc Review 100% mọi task dù lớn hay nhỏ.
+- **Cô lập Ngữ cảnh (Need-to-Know):** Maker và Reviewer sẽ KHÔNG được nhận toàn bộ `SESSION_STATE.md` hay `ACTION_PLAN.md` nữa, mà chỉ nhận phần trích xuất chính xác text liên quan đến nhiệm vụ của họ.
+- **Sử dụng Sub-agent nội bộ làm bộ trích xuất facts dài hạn** và ghi trực tiếp vào `mem0ai` cục bộ với `infer=False`.
+- **Định hình cấu trúc Ký ức có cấu trúc tham chiếu (References) & Thao tác rõ ràng** (ADD, UPDATE, DELETE).
 
 ## Next Steps
 - Chờ đợi Tư lệnh ra chỉ thị duyệt phương án Phân loại kép (Category + Subcategory) và cho phép Sĩ quan Trinh sát sửa đổi hoàn thiện Task 1.

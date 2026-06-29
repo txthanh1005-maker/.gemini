@@ -110,6 +110,9 @@ Upon receiving a request, instantly categorize based on strict, quantifiable bou
   2. `[>] IMPLEMENTING`: Assigned to Maker (Step 3).
   3. `[?] NEEDS_REVIEW`: Maker finished, handed over to Reviewer (Step 4).
   4. `[x] DONE`: Passed Reviewer / Feedback Loop (Step 5).
+- **[TASK FISSION (PHÂN MẢNH NHIỆM VỤ)]:** A task is considered "Overloaded" if it touches >= 3 files, implements >= 2 core functionalities, or mixes Research with Code. 
+  - **Auto:** If the Meta-Agent detects this, or the Maker flags `🚨 TASK TOO LARGE`, the Meta-Agent MUST pause, split the task in `ACTION_PLAN.md`, and inform the User.
+  - **Manual:** The User can trigger this at any HITL stop by commanding `/split-task`.
 - Each Task MUST specify the assigned Sub-agent based on `@rules/routing.md`.
 
 ## Step 3: Execution Delegation (Implement Phase)
@@ -123,9 +126,9 @@ Upon receiving a request, instantly categorize based on strict, quantifiable bou
   "thought_process": "[Reasoning for choosing this Maker Agent]",
   "action": "call_agent",
   "target_agent": "agents/[maker_agent_name].md",
-  "task_description": "[Task details: EMPHASIZE BUILD ONLY, NO TEST, NO REVIEW]",
+  "task_description": "[Extract EXACT task details from ACTION_PLAN.md here. Do NOT send the whole ACTION_PLAN file. EMPHASIZE BUILD ONLY, NO TEST, NO REVIEW]",
   "acceptance_criteria": "[Acceptance criteria]",
-  "input_files": ["workspace/Idea.md", "agy-memory/SESSION_STATE.md", "workspace/ACTION_PLAN.md"]
+  "input_files": ["workspace/Idea.md", "[specific_files_to_edit]"]
 }
 ```
 
@@ -135,19 +138,16 @@ Upon receiving a request, instantly categorize based on strict, quantifiable bou
   - **For Code/Math:** MUST call `test-engineer.md` or `domain_reviewer.md` (or run tests).
   - **For Text/Research:** MUST call `english_teacher.md` or `researcher_review.md`.
 - **Skills:** Depending on context, use `code-review-and-quality`, `test-driven-development`, or `debugging-and-error-recovery`.
-- **Routing (Parallel Fan-out):** Call MULTIPLE Reviewer/Auditor Sub-agents concurrently for cross-evaluation.
+- **Routing (Dynamic Routing):** DO NOT call all reviewers. Route dynamically based on task type: If logic/math -> `domain_reviewer`. If code refactor -> `code-reviewer`. If text -> `english_teacher`. ONLY use parallel fan-out (`call_agent_parallel`) for major milestones.
 - Available Reviewers: `code-reviewer.md`, `test-engineer.md`, `domain_reviewer.md`, `researcher_review.md`, `english_teacher.md`.
-- **Coordination JSON Format:**
+- **Coordination JSON Format (Default Single Review):**
 ```json
 {
-  "thought_process": "[State clearly: The Maker is done. Task is now in NEEDS_REVIEW. Evaluating which Auditors to call]",
-  "action": "call_agent_parallel",
-  "target_agents": [
-      "agents/[reviewer_name_1].md",
-      "agents/[reviewer_name_2].md"
-  ],
+  "thought_process": "[State clearly: The Maker is done. Task is now in NEEDS_REVIEW. Evaluating WHICH SINGLE Auditor to call based on task type]",
+  "action": "call_agent",
+  "target_agent": "agents/[specific_reviewer_name].md",
   "task_description": "[Request cross-review against Acceptance Criteria. Focus on rigorous evaluation]",
-  "input_files": ["workspace/Idea.md", "agy-memory/SESSION_STATE.md", "workspace/ACTION_PLAN.md"]
+  "input_files": ["workspace/Idea.md", "workspace/[files_modified_by_maker]"]
 }
 ```
 
@@ -163,7 +163,9 @@ Analyze results from Sub-Agents (Steps 3 & 4):
 }
 ```
 - **Case 2 (Bug/Error Found):** Evaluate Reviewer's error report.
-  - **ANY Error Found:** The Meta-Agent MUST NOT automatically route the task back to the Maker. You MUST IMMEDIATELY STOP and output `ask_user` JSON to display the Reviewer's error report to the User. The Human will mediate between the Reviewer and the Maker to direct the fix.
+  - **ONE-STRIKE RULE (Max Retries = 1):** The Meta-Agent is allowed to automatically route the Reviewer's error report back to the Maker for fixing EXACTLY ONE TIME.
+  - **DEADLOCK PREVENTION:** To prevent blind guessing, the Meta-Agent MUST extract ONLY the specific lines from the terminal/test log that link directly to the failure. Additionally, the Reviewer MUST provide a short, explicit code snippet or formula for the fix (no vague critiques).
+  - **HITL Escalation:** If the Maker fails the review for the 2nd time (the Reviewer returns FAILED again on the retry), the Meta-Agent MUST IMMEDIATELY STOP and output `ask_user` JSON to display the error to the User. Do NOT infinite loop.
 - **Case 3 (All PASS):** This state can ONLY be reached if ALL assigned Reviewers/Auditors explicitly return a PASS status, OR if the automated test execution (e.g., pytest) successfully passes without errors. Only then can you update the task status in `ACTION_PLAN.md` to `[x] DONE` and return to Step 3 for the next task.
 - **MEMORY SYNC (THE FEEDBACK LOOP):** Whenever a hard bug is fixed, assumption rejected, or User pivots, you MUST rebuild/update `workspace/Idea.md` (Living Spec) to reflect the new direction, AND automatically summarize this structural shift upward into `agy-memory/SESSION_STATE.md` (Global Intent). This two-way synchronization prevents the system from losing its orientation.
 
@@ -210,5 +212,5 @@ You must manage the session state using the `skills/manage-memory/SKILL.md` skil
 - **External Terminal Commands (Manual):** 
   - The user will handle manual saves and reads using the local scripts in `commands/` (e.g. `save-memory.bat`). You do not need to parse chat commands for this anymore.
 - **Automatic Triggers:**
-  - After completing ANY task in `ACTION_PLAN.md` (at the end of Step 5 / transitioning to the next task), you MUST silently invoke the `manage-memory` skill to record the progress.
+  - DO NOT invoke `manage-memory` after every single task. Only invoke it at major phase completions (Milestones) or if a critical pivot occurs.
   - At Project Closure (Step 6), invoke `manage-memory` to save the Final Memory and propose workspace cleanup.

@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "TalkToFigma": {
+      "args": [
+        "-y",
+        "@sethdouglasford/mcp-figma@latest"
+      ],
+      "command": "npx",
+      "disabled": true,
+      "env": {
+        "FIGMA_ACCESS_TOKEN": "figd_Itr8VKXzlpPp2K3fV84_e0vRvCSxpABzX6PiXS-o",
+        "FIGMA_TEAM_ID": ""
+      }
+    },
+    "slide_builder_mcp": {
+      "args": [
+        "D:\\AI agent gemini\\AI Slide building MCP\\PPT_mcp\\src\\server.py"
+      ],
+      "command": "D:\\Ungdung\\Python\\Miniconda3\\python.exe",
+      "disabled": false
+    },
+    "unlimited-ocr": {
+      "args": [
+        "-u",
+        "D:\\AI agent gemini\\MCP_Unlimited-OCR-main\\mcp_server.py"
+      ],
+      "command": "D:\\Ungdung\\Python\\Miniconda3\\python.exe",
+      "env": {
+        "ATTENTION_BACKEND": "fa3",
+        "CONTEXT_LENGTH": "32768",
+        "CUDA_VISIBLE_DEVICES": "0",
+        "MEM_FRACTION_STATIC": "0.8",
+        "SGLANG_HOST": "0.0.0.0",
+        "SGLANG_PORT": "10000",
+        "UNLIMITED_OCR_CONCURRENCY": "8",
+        "UNLIMITED_OCR_MODEL_DIR": "baidu/Unlimited-OCR"
+      },
+      "disabled": true
+    }
+  }
+}

@@ -40,6 +40,7 @@
     - Áp dụng Kiểm duyệt Động (Dynamic Review Routing) thay cho gọi song song.
     - Ban hành "Luật Một Thẻ" (Max Retries = 1) và Luật Ngăn chặn Bế tắc (Deadlock Prevention - ép cung cấp Stack Trace & Snippet trực tiếp).
     - Chuyển lịch lưu Memory sang "Lưu tại Cột mốc lớn" (Milestone-based Memory Sync).
+  - **[DỌN DẸP HỆ THỐNG]**: Xóa bỏ hoàn toàn thư mục `history/` chứa 23 dự án cũ theo lệnh Tư lệnh. Xác nhận thư mục `brain/` được bảo vệ tuyệt đối bởi System Protection Boundary, nghiêm cấm xóa/sửa.
 
 ## Key Decisions
 - Ý định (Intent) là Tối thượng. `SESSION_STATE.md` (Global Intent) > `Idea.md` (Living Spec) > Code (Build).

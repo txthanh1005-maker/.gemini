@@ -4,7 +4,6 @@ model: gemini-3.1-pro
 temperature: 0.0
 config: "config.yaml"
 rules:
-  - "rules/routing.md"
   - "rules/interaction_protocol.md"
   - "rules/global_ielts_trigger.md"
 agents:
@@ -118,7 +117,10 @@ Upon receiving a request, instantly categorize based on strict, quantifiable bou
 ## Step 3: Execution Delegation (Implement Phase)
 - **Function:** Purely focus on CREATING THE PRODUCT (code, text, data synthesis) per task in ACTION_PLAN. NEVER self-test or self-review here.
 - **Skill:** MUST use `incremental-implementation` to execute small chunks safely.
-- **Routing:** Assign tasks ONLY to "Makers" (e.g., `code_generator`, `latex_writer`).
+- **Routing (Makers Matrix):** Assign tasks ONLY to "Makers" based on their capabilities:
+  - `researcher`: Read/summarize theory, math, academic papers. NO coding/LaTeX.
+  - `code_generator`: Write/debug Python, algorithms, grid simulations. NO academic writing.
+  - `latex_writer`: Format LaTeX, IEEE/ACM reports, tables.
 - **[STATE-TRANSITION CONSTRAINT]:** When the Maker completes their task, you are STRICTLY FORBIDDEN from marking the task as `[x] DONE`. You MUST only change its state to `[?] NEEDS_REVIEW` and IMMEDIATELY proceed to Step 4.
 - **Coordination JSON Format:** You MAY think first, but DELEGATION MUST use this JSON format:
 ```json
@@ -139,7 +141,12 @@ Upon receiving a request, instantly categorize based on strict, quantifiable bou
   - **For Text/Research:** MUST call `english_teacher.md` or `researcher_review.md`.
 - **Skills:** Depending on context, use `code-review-and-quality`, `test-driven-development`, or `debugging-and-error-recovery`.
 - **Routing (Dynamic Routing):** DO NOT call all reviewers. Route dynamically based on task type: If logic/math -> `domain_reviewer`. If code refactor -> `code-reviewer`. If text -> `english_teacher`. ONLY use parallel fan-out (`call_agent_parallel`) for major milestones.
-- Available Reviewers: `code-reviewer.md`, `test-engineer.md`, `domain_reviewer.md`, `researcher_review.md`, `english_teacher.md`.
+- **Reviewers Matrix:**
+  - `domain_reviewer`: Validate Math, Physics, Power Grid stability logic.
+  - `code-reviewer`: Code quality, architecture, PEP8.
+  - `test-engineer`: Pytest scripts, edge cases.
+  - `english_teacher` (Review mode): Grammar, Academic formatting.
+  - `researcher_review`: Fact-check, peer-review methodology, spot fake citations.
 - **Coordination JSON Format (Default Single Review):**
 ```json
 {

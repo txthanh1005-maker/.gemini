@@ -6,7 +6,6 @@
         "@sethdouglasford/mcp-figma@latest"
       ],
       "command": "npx",
-      "disabled": true,
       "env": {
         "FIGMA_ACCESS_TOKEN": "figd_Itr8VKXzlpPp2K3fV84_e0vRvCSxpABzX6PiXS-o",
         "FIGMA_TEAM_ID": ""
@@ -17,7 +16,7 @@
         "D:\\AI agent gemini\\AI Slide building MCP\\PPT_mcp\\src\\server.py"
       ],
       "command": "D:\\Ungdung\\Python\\Miniconda3\\python.exe",
-      "disabled": false
+      "disabled": true
     },
     "unlimited-ocr": {
       "args": [
@@ -25,6 +24,7 @@
         "D:\\AI agent gemini\\MCP_Unlimited-OCR-main\\mcp_server.py"
       ],
       "command": "D:\\Ungdung\\Python\\Miniconda3\\python.exe",
+      "disabled": true,
       "env": {
         "ATTENTION_BACKEND": "fa3",
         "CONTEXT_LENGTH": "32768",
@@ -34,8 +34,7 @@
         "SGLANG_PORT": "10000",
         "UNLIMITED_OCR_CONCURRENCY": "8",
         "UNLIMITED_OCR_MODEL_DIR": "baidu/Unlimited-OCR"
-      },
-      "disabled": true
+      }
     }
   }
 }

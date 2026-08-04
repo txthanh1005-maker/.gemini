@@ -1,11 +1,22 @@
 {
   "mcpServers": {
+    "obsidian": {
+      "command": "node",
+      "args": [
+        "D:\\AI agent gemini\\MCP_Obsidian\\mcp-obsidian\\build\\index.js"
+      ],
+      "env": {
+        "API_KEY": "be56ce90ad984b30cfaf26318db56f290c424ba0feaba71456aeb1ba258d4568",
+        "PORT": "27124"
+      }
+    },
     "TalkToFigma": {
       "args": [
         "-y",
         "@sethdouglasford/mcp-figma@latest"
       ],
       "command": "npx",
+      "disabled": true,
       "env": {
         "FIGMA_ACCESS_TOKEN": "figd_Itr8VKXzlpPp2K3fV84_e0vRvCSxpABzX6PiXS-o",
         "FIGMA_TEAM_ID": ""
@@ -15,8 +26,7 @@
       "args": [
         "D:\\AI agent gemini\\AI Slide building MCP\\PPT_mcp\\src\\server.py"
       ],
-      "command": "D:\\Ungdung\\Python\\Miniconda3\\python.exe",
-      "disabled": true
+      "command": "D:\\Ungdung\\Python\\Miniconda3\\python.exe"
     },
     "unlimited-ocr": {
       "args": [
